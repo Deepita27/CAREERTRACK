@@ -6,15 +6,26 @@ import { useNavigate } from "react-router-dom";
 function Applications() {
     const [applications, setApplications] = useState([]);
     const [search, setSearch] = useState("");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
     const [status, setStatus] = useState("");
     const [sortBy, setSortBy] = useState("createdAt");
     const [order, setOrder] = useState("desc");
     const [loading, setLoading] = useState(true);
+    const [deletingId, setDeletingId] = useState(null);
     const [error, setError] = useState("");
 
     const navigate = useNavigate();
 
-    // Fetch applications whenever search, status, or sorting changes
+    // Debounce search input by 300 milliseconds
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [search]);
+
+    // Fetch applications whenever filters or sorting change
     useEffect(() => {
         const fetchApplications = async () => {
             try {
@@ -23,7 +34,7 @@ function Applications() {
 
                 const response = await API.get("/applications", {
                     params: {
-                        search,
+                        search: debouncedSearch,
                         status,
                         sortBy,
                         order
@@ -33,7 +44,10 @@ function Applications() {
                 setApplications(response.data.data);
 
             } catch (error) {
-                setError("Unable to load applications. Please try again.");
+                setError(
+    error.response?.data?.message ||
+    "Unable to load applications. Please try again."
+);
                 console.error("Error fetching applications:", error);
 
             } finally {
@@ -42,7 +56,7 @@ function Applications() {
         };
 
         fetchApplications();
-    }, [search, status, sortBy, order]);
+    }, [debouncedSearch, status, sortBy, order]);
 
     // Delete an application
     const handleDelete = async (id) => {
@@ -53,6 +67,8 @@ function Applications() {
         if (!confirmDelete) return;
 
         try {
+            setDeletingId(id);
+
             await API.delete(`/applications/${id}`);
 
             setApplications((prevApplications) =>
@@ -63,7 +79,13 @@ function Applications() {
 
         } catch (error) {
             console.error("Error deleting application:", error);
-            alert("Failed to delete application. Please try again.");
+            alert(
+    error.response?.data?.message ||
+    "Failed to delete application. Please try again."
+);
+
+        } finally {
+            setDeletingId(null);
         }
     };
 
@@ -100,13 +122,16 @@ function Applications() {
                 <option value="applicationDate">Application Date</option>
                 <option value="company">Company Name</option>
             </select>
-<select
-    value={order}
-    onChange={(e) => setOrder(e.target.value)}
->
-    <option value="desc">Descending</option>
-    <option value="asc">Ascending</option>
-</select>
+
+            {/* Sort order */}
+            <select
+                value={order}
+                onChange={(e) => setOrder(e.target.value)}
+            >
+                <option value="desc">Descending</option>
+                <option value="asc">Ascending</option>
+            </select>
+
             {/* Loading, error, empty, and application list states */}
             {loading ? (
                 <p>Loading applications...</p>
@@ -117,20 +142,24 @@ function Applications() {
             ) : (
                 applications.map((app) => (
                     <div key={app._id} className="application-card">
-    <div className="application-header">
-        <div>
-            <h3>{app.company}</h3>
-            <p className="application-role">{app.role}</p>
-        </div>
+                        <div className="application-header">
+                            <div>
+                                <h3>{app.company}</h3>
+                                <p className="application-role">
+                                    {app.role}
+                                </p>
+                            </div>
 
-        <span className={`status-badge ${app.status.toLowerCase()}`}>
-            {app.status}
-        </span>
-    </div>
+                            <span
+                                className={`status-badge ${app.status.toLowerCase()}`}
+                            >
+                                {app.status}
+                            </span>
+                        </div>
 
-    <p className="application-location">
-        Location: {app.location || "Not specified"}
-    </p>
+                        <p className="application-location">
+                            Location: {app.location || "Not specified"}
+                        </p>
 
                         <button
                             onClick={() =>
@@ -140,8 +169,13 @@ function Applications() {
                             Edit
                         </button>
 
-                        <button onClick={() => handleDelete(app._id)}>
-                            Delete
+                        <button
+                            onClick={() => handleDelete(app._id)}
+                            disabled={deletingId === app._id}
+                        >
+                            {deletingId === app._id
+                                ? "Deleting..."
+                                : "Delete"}
                         </button>
                     </div>
                 ))
