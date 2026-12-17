@@ -8,6 +8,7 @@ function Applications() {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("");
     const [sortBy, setSortBy] = useState("createdAt");
+    const [order, setOrder] = useState("desc");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -25,7 +26,7 @@ function Applications() {
                         search,
                         status,
                         sortBy,
-                        order: "desc"
+                        order
                     }
                 });
 
@@ -41,7 +42,7 @@ function Applications() {
         };
 
         fetchApplications();
-    }, [search, status, sortBy]);
+    }, [search, status, sortBy, order]);
 
     // Delete an application
     const handleDelete = async (id) => {
@@ -99,7 +100,13 @@ function Applications() {
                 <option value="applicationDate">Application Date</option>
                 <option value="company">Company Name</option>
             </select>
-
+<select
+    value={order}
+    onChange={(e) => setOrder(e.target.value)}
+>
+    <option value="desc">Descending</option>
+    <option value="asc">Ascending</option>
+</select>
             {/* Loading, error, empty, and application list states */}
             {loading ? (
                 <p>Loading applications...</p>

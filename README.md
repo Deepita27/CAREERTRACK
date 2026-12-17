@@ -86,7 +86,45 @@ Open the local URL shown by Vite, usually `http://localhost:5173`.
 | PUT | `/api/applications/:id` | Update an application |
 | DELETE | `/api/applications/:id` | Delete an application |
 | GET | `/api/applications/stats` | Get dashboard statistics |
+## Testing
 
+The application was manually tested for the following functionality:
+
+- Creating a job application.
+- Viewing all applications.
+- Updating application details and status.
+- Deleting applications.
+- Searching by company name.
+- Filtering by application status.
+- Sorting applications by company name and date.
+- Displaying dashboard statistics.
+- Rejecting submissions with missing required fields.
+- Rejecting invalid application statuses through backend validation.
+- Handling malformed application IDs with appropriate error responses.
+## Screenshots
+
+The following screenshots demonstrate the main features of CareerTrack.
+
+### 1. Dashboard
+![Dashboard](C:/Users/DEEPITA%20S%20V/Pictures/Screenshots/Screenshot%202026-12-17%20180435.png)
+## Screenshots
+
+The following screenshots demonstrate the main features of CareerTrack.
+
+### 1. Dashboard
+![Dashboard](screenshots/Screenshot%202026-12-17%20180435.png)
+
+### 2. My Applications
+![My Applications](screenshots/Screenshot%202026-12-17%20180453.png)
+
+### 3. Add Application
+![Add Application](screenshots/Screenshot%202026-12-17%20180516.png)
+
+### 4. Edit Application
+![Edit Application](screenshots/Screenshot%202026-12-17%20180540.png)
+
+### 5. Form Validation
+![Form Validation](screenshots/Screenshot%202026-12-17%20180616.png)
 ## Future Improvements
 
 - User authentication and authorization.
