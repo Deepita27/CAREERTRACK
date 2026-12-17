@@ -101,9 +101,7 @@ The application was manually tested for the following functionality:
 - Rejecting submissions with missing required fields.
 - Rejecting invalid application statuses through backend validation.
 - Handling malformed application IDs with appropriate error responses.
-## Screenshots
 
-The following screenshots demonstrate the main features of CareerTrack.
 
 
 ## Screenshots
