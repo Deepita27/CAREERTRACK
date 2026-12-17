@@ -124,6 +124,31 @@ The following screenshots demonstrate the main features of CareerTrack.
 
 ### 5. Form Validation
 ![Form Validation](screenshots/Screenshot%202026-12-17%20180616.png)
+
+## AI-Assisted Development (Code0)
+
+Code0 AI was used as a code-review assistant during the development of CareerTrack. Suggestions were reviewed, independently evaluated, and selectively implemented and tested.
+
+### Activity 1: Backend Controller Review
+- **File:** `server/controllers/applicationController.js`
+- **Task:** Review input validation, error handling, database operations, code quality, and security.
+- **Outcome:** Identified improvements to validation and error handling. Reviewed the suggestions against existing Mongoose validation and API behaviour.
+
+### Activity 2: Frontend Applications Review
+- **File:** `client/src/pages/Applications.jsx`
+- **Task:** Review search, filtering, sorting, API requests, deletion, and UI states.
+- **Outcome:** Improved deletion handling with a loading state, added debounced search, and improved API error messages.
+- **Verification:** Tested search, filtering, sorting, editing, and deletion.
+
+### Activity 3: Backend Validation Review
+- **File:** `server/middleware/applicationValidation.js`
+- **Task:** Review field validation, data types, date validation, status handling, and error responses.
+- **Outcome:** Added explicit string validation for company and role, date validation, and trimming for text fields.
+- **Verification:** Tested invalid company input, invalid date, invalid status, and successful application creation.
+
+### Reflection
+Code0 was used to identify potential issues and suggest improvements. The suggestions were evaluated before implementation. Changes were made and tested independently to understand their impact on the application.
+
 ## Future Improvements
 
 - User authentication and authorization.
