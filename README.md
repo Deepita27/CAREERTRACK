@@ -105,8 +105,7 @@ The application was manually tested for the following functionality:
 
 The following screenshots demonstrate the main features of CareerTrack.
 
-### 1. Dashboard
-![Dashboard](C:/Users/DEEPITA%20S%20V/Pictures/Screenshots/Screenshot%202026-12-17%20180435.png)
+
 ## Screenshots
 
 The following screenshots demonstrate the main features of CareerTrack.
